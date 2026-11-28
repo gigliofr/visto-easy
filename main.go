@@ -16,6 +16,7 @@ import (
 
 	"github.com/gigliofr/gokit/envx"
 	"github.com/gigliofr/gokit/httpx"
+	"github.com/gigliofr/gokit/logx"
 	"github.com/gigliofr/gokit/notifyx"
 )
 
@@ -25,6 +26,9 @@ type closableStore interface {
 }
 
 func main() {
+	// Log JSON in produzione con mascheramento di email, IP, token e credenziali:
+	// passano da qui anche i log.Printf esistenti.
+	logx.Setup("visto-easy")
 	production := strings.EqualFold(envx.String("ENVIRONMENT", ""), "production")
 	port := envx.String("PORT", "8080")
 	ops := notifyx.OpsFromEnv("visto-easy")

@@ -28,6 +28,7 @@ import (
 	"github.com/gigliofr/gokit/authx/session"
 	"github.com/gigliofr/gokit/envx"
 	"github.com/gigliofr/gokit/httpx"
+	"github.com/gigliofr/gokit/logx"
 	"github.com/gigliofr/gokit/mw"
 	"github.com/go-chi/chi/v5"
 	"github.com/google/uuid"
@@ -340,11 +341,13 @@ func (s *Server) ensureSeedDemoPratiche() {
 
 func (s *Server) Router() http.Handler {
 	r := chi.NewRouter()
+	// Una riga di log per richiesta, con request ID e IP anonimizzato.
+	r.Use(logx.Middleware(nil, logx.MiddlewareOptions{SkipPaths: []string{"/api/v1/health"}, TrustProxy: true}))
 	r.Use(mw.Recover(s.onPanic))
 	r.Use(securityHeadersMiddleware())
 	r.Use(corsMiddleware())
 	r.Use(requestJSON)
-	r.Handle("/assets/*", http.StripPrefix("/assets/", http.FileServer(http.Dir(resolveWebPath(filepath.Join("assets"))))))
+	r.Handle("/assets/*", revalidate(http.StripPrefix("/assets/", http.FileServer(http.Dir(resolveWebPath(filepath.Join("assets")))))))
 
 	r.Get("/", s.handleRoot)
 	r.Get("/backoffice", s.handleRoot)
@@ -3643,4 +3646,14 @@ func envInt(name string, fallback int) int { return envx.Int(name, fallback) }
 // newRateLimiter crea il limitatore per IP degli endpoint di autenticazione.
 func newRateLimiter(limit int, window time.Duration) *mw.Limiter {
 	return mw.NewLimiter(mw.RateLimitOptions{Requests: limit, Window: window})
+}
+
+// revalidate fa ricontrollare i file statici a ogni caricamento (304 se invariati):
+// i nomi di /assets non cambiano tra una versione e l'altra, quindi senza questo
+// browser e Cloudflare servirebbero per ore il JavaScript vecchio dopo un rilascio.
+func revalidate(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		next.ServeHTTP(w, r)
+	})
 }
