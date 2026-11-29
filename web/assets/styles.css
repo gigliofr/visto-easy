@@ -489,6 +489,7 @@ body[data-auth="1"].is-bo .footer { display: none; }
 .actions { display: flex; gap: 8px; }
 .btn-ghost { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; }
 .helper-text { font-size: 13px; color: var(--muted); }
+.legal__lang { justify-content: flex-end; margin: 0 0 12px; }
 
 /* ---------- Responsive ---------- */
 

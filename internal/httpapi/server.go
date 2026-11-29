@@ -466,13 +466,11 @@ func (s *Server) handleRoot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handlePrivacyPolicy(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	http.ServeFile(w, r, resolveWebPath("privacy-policy.html"))
+	serveLegalPage(w, r, "privacy-policy")
 }
 
 func (s *Server) handleCookiePolicy(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	http.ServeFile(w, r, resolveWebPath("cookie-policy.html"))
+	serveLegalPage(w, r, "cookie-policy")
 }
 
 func resolveWebPath(relative string) string {

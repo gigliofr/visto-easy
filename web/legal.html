@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} - Visto Easy</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="legal container">
+    <div class="actions legal__lang">
+      <button class="btn btn-ghost" type="button" data-lang="it" aria-pressed="true">🇮🇹</button>
+      <button class="btn btn-ghost" type="button" data-lang="en" aria-pressed="false">🇬🇧</button>
+    </div>
+{{range .Sections}}
+    <section data-lang-content="{{.Lang}}"{{if ne .Lang "it"}} hidden{{end}}>
+      <h1>{{.Title}}</h1>
+      {{.Body}}
+      <p><a class="btn btn-ghost" href="/">{{.Back}}</a></p>
+    </section>
+{{end}}
+  </main>
+  <script src="/assets/js/legal.js"></script>
+</body>
+</html>
