@@ -1,6 +1,8 @@
 FROM golang:1.24-alpine AS builder
 
 WORKDIR /app
+# git serve a "go mod download" quando il proxy dei moduli non ha ancora una versione appena pubblicata.
+RUN apk --no-cache add git
 COPY go.mod go.sum* ./
 RUN go mod download
 COPY . .
