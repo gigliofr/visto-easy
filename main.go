@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"log"
+	"log/slog"
 	"os"
 	"os/signal"
 	"strings"
@@ -14,6 +15,7 @@ import (
 	"visto-easy/internal/storage"
 	"visto-easy/internal/store"
 
+	"github.com/gigliofr/gokit/analyticsx"
 	"github.com/gigliofr/gokit/envx"
 	"github.com/gigliofr/gokit/httpx"
 	"github.com/gigliofr/gokit/logx"
@@ -89,9 +91,12 @@ func main() {
 	srv := httpapi.NewServer(st, tm, ps)
 	srv.SetPanicHook(ops.PanicHook())
 
+	siteAnalytics := analyticsx.FromEnv(slog.Default())
+	defer siteAnalytics.Close(context.Background())
+
 	log.Printf("visto-easy listening on :%s", port)
 	ops.Started(envx.String("APP_VERSION", ""))
-	err = httpx.Run(ctx, httpx.NewServer(":"+port, srv.Router()), 10*time.Second)
+	err = httpx.Run(ctx, httpx.NewServer(":"+port, siteAnalytics.Middleware(srv.Router())), 10*time.Second)
 	if err != nil {
 		ops.Error("server", "server HTTP arrestato per errore", err)
 		ops.Flush()
