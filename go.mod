@@ -6,10 +6,10 @@ require (
 	github.com/gigliofr/gokit v0.7.0
 	github.com/gigliofr/gokit/storagex/s3 v0.1.0
 	github.com/go-chi/chi/v5 v5.2.3
-	github.com/golang-jwt/jwt/v5 v5.3.0
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
-	github.com/pquerna/otp v1.4.0
-	go.mongodb.org/mongo-driver v1.17.6
+	github.com/pquerna/otp v1.5.0
+	go.mongodb.org/mongo-driver v1.17.10
 	golang.org/x/crypto v0.43.0
 )
 
