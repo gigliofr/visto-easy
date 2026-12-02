@@ -1,4 +1,4 @@
-FROM golang:1.24-alpine AS builder
+FROM golang:1.26-alpine AS builder
 
 WORKDIR /app
 # git serve a "go mod download" quando il proxy dei moduli non ha ancora una versione appena pubblicata.
