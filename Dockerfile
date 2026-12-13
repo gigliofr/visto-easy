@@ -15,5 +15,9 @@ COPY --from=builder /app/visto-easy ./visto-easy
 COPY --from=builder /app/web ./web
 
 EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/api/v1/health || exit 1
+
 ENV PORT=8080
 ENTRYPOINT ["./visto-easy"]
