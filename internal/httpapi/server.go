@@ -349,6 +349,11 @@ func (s *Server) Router() http.Handler {
 	r.Use(requestJSON)
 	r.Handle("/assets/*", revalidate(http.StripPrefix("/assets/", http.FileServer(http.Dir(resolveWebPath(filepath.Join("assets")))))))
 
+	// Coolify mostra come icona dell'app quella servita a questo indirizzo.
+	r.Get("/favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, resolveWebPath(filepath.Join("assets", "favicon.svg")))
+	})
+
 	r.Get("/", s.handleRoot)
 	r.Get("/backoffice", s.handleRoot)
 	r.Get("/index.html", func(w http.ResponseWriter, r *http.Request) {
